@@ -2,7 +2,7 @@
   "name": "nudge-plans",
   "displayName": "Nudge",
   "version": "1.0.0",
-  "description": "Create, update, polish, and review interactive HTML plans in the Nudge iOS app via its remote MCP server.",
+  "description": "Create, update, polish, and review interactive plans in the Nudge iOS app via its remote MCP server.",
   "author": {
     "name": "Lipsum",
     "url": "https://lipsum.fun/apps/nudge"

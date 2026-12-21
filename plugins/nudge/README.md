@@ -1,6 +1,6 @@
 # Nudge
 
-Nudge turns assistant-crafted HTML plans—workouts, daily routines, recipes, meal prep, study guides, packing lists, checklists, and habit trackers—into live, offline-capable, two-way synced micro-apps on iPhone and iPhone Duo.
+Nudge turns assistant-crafted plans—workouts, daily routines, recipes, meal prep, study guides, packing lists, checklists, and habit trackers—into live, offline-capable, two-way synced micro-apps on iPhone and iPhone Duo.
 
 This plugin connects Claude to Nudge's remote MCP server (`https://nudge.lipsum.fun/mcp`) and bundles the `nudge-plans` skill so every plan Claude writes or edits follows Nudge's markup validation rules, Graphite Light/Dark design craft, iPhone Duo layout hooks, and native `window.nudge` micro-app SDK.
 

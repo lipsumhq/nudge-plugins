@@ -1,6 +1,6 @@
 ---
 name: nudge-plans
-description: Create, update, polish, or review interactive HTML plans in the Nudge iOS app via its remote MCP server. Load this skill whenever the user asks to build, edit, redesign, check, or coach from a workout, routine, meal prep, recipe, study guide, packing list, checklist, or habit tracker in Nudge, or wants to read logged entries or progress from Nudge.
+description: Create, update, polish, or review interactive plans in the Nudge iOS app via its remote MCP server. Load this skill whenever the user asks to build, edit, redesign, check, or coach from a workout, routine, meal prep, recipe, study guide, packing list, checklist, or habit tracker in Nudge, or wants to read logged entries or progress from Nudge.
 ---
 
 # Nudge Plans

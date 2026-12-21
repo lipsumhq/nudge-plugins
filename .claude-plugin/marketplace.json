@@ -8,7 +8,7 @@
     {
       "name": "nudge-plans",
       "source": "./plugins/nudge",
-      "description": "Create, update, polish, and review interactive HTML plans in the Nudge iOS app via its remote MCP server."
+      "description": "Create, update, polish, and review interactive plans in the Nudge iOS app via its remote MCP server."
     }
   ]
 }
