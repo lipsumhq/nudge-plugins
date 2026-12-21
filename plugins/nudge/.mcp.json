@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nudge": {
+      "type": "http",
+      "url": "https://nudge.lipsum.fun/mcp"
+    }
+  }
+}

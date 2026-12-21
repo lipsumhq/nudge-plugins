@@ -1,0 +1,14 @@
+{
+  "name": "nudge-plugins",
+  "description": "Official assistant plugins and skills for Nudge by Lipsum.",
+  "owner": {
+    "name": "Lipsum"
+  },
+  "plugins": [
+    {
+      "name": "nudge-plans",
+      "source": "./plugins/nudge",
+      "description": "Create, update, polish, and review interactive HTML plans in the Nudge iOS app via its remote MCP server."
+    }
+  ]
+}

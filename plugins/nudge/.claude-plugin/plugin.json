@@ -1,0 +1,14 @@
+{
+  "name": "nudge-plans",
+  "displayName": "Nudge",
+  "version": "1.0.0",
+  "description": "Create, update, polish, and review interactive HTML plans in the Nudge iOS app via its remote MCP server.",
+  "author": {
+    "name": "Lipsum",
+    "url": "https://lipsum.fun/apps/nudge"
+  },
+  "homepage": "https://lipsum.fun/apps/nudge",
+  "privacyPolicyUrl": "https://lipsum.fun/apps/nudge/legal/privacy",
+  "repository": "https://github.com/lipsumhq/nudge-plugins",
+  "license": "MIT"
+}
