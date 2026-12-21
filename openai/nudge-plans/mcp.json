@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "nudge": {
+      "type": "streamable-http",
+      "url": "https://nudge.lipsum.fun/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://nudge.lipsum.fun/api/auth/oauth2/authorize",
+            "tokenUrl": "https://nudge.lipsum.fun/api/auth/oauth2/token",
+            "registrationUrl": "https://nudge.lipsum.fun/api/auth/oauth2/register",
+            "authorizationServerBase": "https://nudge.lipsum.fun/api/auth",
+            "resource": "https://nudge.lipsum.fun/mcp",
+            "baseScopes": [
+              "nudge",
+              "offline_access"
+            ],
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -21,6 +21,18 @@ Add Nudge's remote MCP server (Streamable HTTP + OAuth 2.1):
 https://nudge.lipsum.fun/mcp
 ```
 
+## OpenAI ChatGPT / Codex Package
+
+The portable Agent Plugins package for the OpenAI directory lives in `openai/nudge-plans/` (referencing the same `nudge-plans` skill and `https://nudge.lipsum.fun/mcp` server with OAuth 2.1 DCR).
+
+Build and verify the reproducible submission ZIP:
+
+```bash
+./scripts/build-openai-zip.sh
+```
+
+This writes `dist/nudge-chatgpt-plugin.zip` (git-ignored) and verifies schema fields, character limits, test case counts, asset paths, and archive hygiene.
+
 ## Links
 
 - Homepage & Support: https://lipsum.fun/apps/nudge

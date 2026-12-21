@@ -11,7 +11,7 @@ Nudge renders assistant-authored HTML plans as full-screen, offline-capable, two
 
 1. **Read before editing**: Call `list_plans` and `get_plan` before modifying any existing plan so you inspect its current markup, repeat mode, and `data-nudge-*` IDs.
 2. **Choose the right write tool**:
-   - `create_plan`: New plans (also returns full guide details).
+   - `create_plan`: New plans (its tool description and `nudge://guide/plan` carry the full guide).
    - `edit_plan`: Targeted text/HTML diffs on an existing plan.
    - `update_plan`: Full redesigns or structural rewrites.
    - `archive_plan`: Shelve a plan the user is done with (reminders are cleaned up automatically).

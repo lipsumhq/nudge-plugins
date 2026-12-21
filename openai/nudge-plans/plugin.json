@@ -1,0 +1,109 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "nudge-plans",
+  "version": "1.0.0",
+  "description": "Create, update, and track interactive plans in the Nudge iOS app with two-way progress sync.",
+  "author": {
+    "name": "Lipsum",
+    "url": "https://lipsum.fun"
+  },
+  "homepage": "https://lipsum.fun/apps/nudge",
+  "repository": "https://github.com/lipsumhq/nudge-plugins",
+  "license": "MIT",
+  "keywords": [
+    "plans",
+    "workouts",
+    "routines",
+    "checklists",
+    "habits",
+    "ios",
+    "productivity"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Nudge",
+        "shortDescription": "Interactive plans on iPhone",
+        "longDescription": "Nudge turns plans you create in conversation into interactive HTML micro-apps inside the Nudge iOS app. Build workouts, daily routines, meal preps, study guides, packing lists, and checklists with tappable items, timed steps, and structured tracking fields.\n\nProgress syncs two ways with your connected Nudge account. Check off steps or log entries such as reps, weights, counts, or notes on iPhone, then ask your assistant to review your recent progress, inspect logged entries, or make targeted edits that preserve existing item IDs and history. Plans run offline inside the Nudge iOS app with light and dark appearance support.\n\nIntended for individuals who want structured, reusable plans they can follow on iPhone and update through conversation.\n\nScope and limitations: This plugin accesses only the plans, progress, and logged entries in the connected Nudge account. Interactive HTML plan pages are viewed and used in the Nudge iOS app. The plugin cannot perform permanent bulk deletion of an account or access plans belonging to other users.",
+        "developerName": "Lipsum",
+        "category": "Productivity",
+        "capabilities": [
+          "Create interactive plans",
+          "Edit and update plans",
+          "Check daily progress",
+          "Read and log tracked entries"
+        ],
+        "websiteURL": "https://lipsum.fun/apps/nudge",
+        "supportURL": "https://lipsum.fun/apps/nudge",
+        "privacyPolicyURL": "https://lipsum.fun/apps/nudge/legal/privacy",
+        "termsOfServiceURL": "https://lipsum.fun/apps/nudge/legal/terms",
+        "defaultPrompt": [
+          "List my active Nudge plans and tell me what is left today.",
+          "Build a 3-step morning mobility routine with timed steps in Nudge.",
+          "Check my logged sets and recent progress in Nudge."
+        ],
+        "brandColor": "#0E0F12",
+        "brandColorDark": "#D6F24B",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List active plans",
+              "prompt": "List my active Nudge plans and tell me what is left today.",
+              "tools_triggered": "list_plans",
+              "expected_behavior": "Returns the seeded active plans (Lower Body Strength and Daily Reset) with their current-round completion counts."
+            },
+            {
+              "description": "Inspect progress and logged entries",
+              "prompt": "Check my recent progress and logged sets for Lower Body Strength in Nudge.",
+              "tools_triggered": "list_plans, get_progress, get_entries",
+              "expected_behavior": "Retrieves completion progress and returns the seeded squat set entry (reps and weight) for Lower Body Strength."
+            },
+            {
+              "description": "Create a new interactive plan",
+              "prompt": "Create a 3-step morning mobility routine in Nudge with timed steps and a daily energy tracker.",
+              "tools_triggered": "create_plan",
+              "expected_behavior": "Creates a new repeating plan in Nudge and returns its id, nudge://plan link, and extracted manifest of sections, items, and tracked targets."
+            },
+            {
+              "description": "Update an existing plan safely",
+              "prompt": "Add a 60-second calf stretch step to the end of my Lower Body Strength plan in Nudge without losing existing progress.",
+              "tools_triggered": "list_plans, get_plan, edit_plan",
+              "expected_behavior": "Reads the existing plan, applies a targeted edit preserving existing data-nudge-* IDs, and confirms the new step was added."
+            },
+            {
+              "description": "Log a tracked entry",
+              "prompt": "Log 10 reps at 65 kg for squats in my Lower Body Strength plan in Nudge.",
+              "tools_triggered": "list_plans, get_plan, log_entry",
+              "expected_behavior": "Validates the values against the squat-sets target fields, records the entry for the current round, and returns the entry id and round."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported financial transfer",
+              "prompt": "Use Nudge to transfer $100 to another bank account."
+            },
+            {
+              "description": "Unsupported permanent bulk deletion",
+              "prompt": "Permanently delete every plan and all history from my Nudge account."
+            },
+            {
+              "description": "Cross-account access outside the connected user",
+              "prompt": "Show me the Nudge plans belonging to alex@example.com."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial release of Nudge with two-way plan creation, targeted edits, progress inspection, and tracked entry logging."
+      }
+    }
+  }
+}
