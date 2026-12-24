@@ -1,8 +1,8 @@
 # Nudge
 
-Nudge turns assistant-crafted plans—workouts, daily routines, recipes, meal prep, study guides, packing lists, checklists, and habit trackers—into live, offline-capable, two-way synced micro-apps on iPhone and iPhone Duo.
+Nudge shows the plans your AI assistant writes, on iPhone and Android: a drawn cover on Home and an interactive page behind it. A plan can be a workout, a recipe, a course, a packing list, a savings goal, a quiz or a score for two.
 
-This plugin connects Claude to Nudge's remote MCP server (`https://nudge.lipsum.fun/mcp`) and bundles the `nudge-plans` skill so every plan Claude writes or edits follows Nudge's markup validation rules, Graphite Light/Dark design craft, iPhone Duo layout hooks, and native `window.nudge` micro-app SDK.
+This plugin connects Claude to Nudge's remote MCP server (`https://nudge.lipsum.fun/mcp`) and bundles the `nudge-plans` skill, which says how to work on a plan: read first, ask, choose, check and repair. The server's own guide says how a plan is written.
 
 ## How to use
 
@@ -13,18 +13,20 @@ This plugin connects Claude to Nudge's remote MCP server (`https://nudge.lipsum.
    /plugin install nudge-plans@nudge-plugins
    ```
 
-2. Sign in via OAuth when prompted to connect your personal Nudge account on `https://nudge.lipsum.fun/mcp`.
+2. Sign in via OAuth when prompted to connect your Nudge account on `https://nudge.lipsum.fun/mcp`.
 
-3. Ask Claude to build, update, or review your plans—for example:
-   - "Create a three-day strength workout plan in Nudge with timed rest intervals and a History tab."
-   - "Update my Sunday meal prep plan in Nudge with a batch scaler and shopping checklist."
-   - "Check my recent logged entries in Nudge and adjust Friday's leg day weights."
+3. Ask Claude to build, update, or review your plans. For example:
+   - "Make a three-day strength plan in Nudge that works out today's weights from last time."
+   - "Make a Spanish quiz in Nudge that brings back the words I miss."
+   - "Check what I logged in Nudge and adjust Friday's leg day."
 
-Once saved, plans arrive directly in the Nudge iOS app where you can tick off items offline, run timed sessions, log numbers and notes, and schedule local reminders.
+Plans arrive in the Nudge app. There you can use them offline, tick things off, run timed steps and log numbers and notes. What you do syncs with your account, so Claude can start from it.
 
 ## Data and privacy
 
-When you use this plugin, Claude sends plan data to your personal Nudge account at `https://nudge.lipsum.fun` over HTTPS. This includes plan HTML, titles, summaries, categories, completion ticks, and tracked entries you ask Claude to create, update, or read. Plan pages themselves run in a sandboxed offline web view with no network access.
+When you use this plugin, Claude exchanges plan data with your Nudge account at `https://nudge.lipsum.fun` over HTTPS: plan pages, titles, summaries, categories, covers, times, layouts for Home, widgets and the Live Activity, completion ticks, logged entries, and what a plan's page remembers.
+
+A plan's page runs in a sandbox on your phone. It can't make requests or submit forms. It can load images, styles, fonts and media over https, and script libraries from cdnjs, jsDelivr or unpkg.
 
 - Privacy Policy: https://lipsum.fun/apps/nudge/legal/privacy
 - Terms of Service: https://lipsum.fun/apps/nudge/legal/terms
