@@ -23,7 +23,7 @@ Ask only what changes the plan and you can't tell: what they'll do with it in th
 - **The shape.** Call `plan_example` once, before your first plan of a kind: `steps`, `checklist`, `programme`, `log`, `goal`, `reference`, `event`, `practice`, `tool`, `play` or `adaptive`. It returns a whole plan and the full script reference. Take its technique, not its content.
 - **The look.** Plain HTML with no CSS already looks like Nudge. For something you draw yourself, add `<style data-nudge-extra>` with only its rules and use the `--nudge-*` colours. Don't bring your own theme.
 - **The tool for a change.** `set_plan_data` for numbers or lists the page reads from its store, such as next week's targets. `edit_plan` for a part of the page. `update_plan` for a new page, or a new cover, time or title. `archive_plan` when they're done with it.
-- **Outside the page.** Send `surfaces` only where Nudge's own would not do: the line and button on Home, widgets, the Live Activity, the bar under the page. The page itself must still do everything, because phones differ: on Android, Home keeps its own button, the Live Activity is an ongoing notification with a title, a line and a bar but none of your buttons, and a widget button can't start it.
+- **Outside the page.** Send `surfaces` only where Nudge's own would not do: the line and button on Home, widgets, the Live Activity, the bar under the page. The page itself must still do everything, because a person may not add a widget or turn on Live Activities.
 
 ## Check
 
