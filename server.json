@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lipsumhq/nudge",
+  "title": "Nudge",
+  "description": "Interactive phone plans for workouts, routines, and checklists with two-way progress sync.",
+  "websiteUrl": "https://lipsum.fun/apps/nudge",
+  "repository": {
+    "url": "https://github.com/lipsumhq/nudge-plugins",
+    "source": "github"
+  },
+  "version": "2.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://nudge.lipsum.fun/mcp"
+    }
+  ]
+}
