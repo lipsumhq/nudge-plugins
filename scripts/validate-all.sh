@@ -52,6 +52,17 @@ if server.get("$schema") != expected_schema:
 if server.get("name") != "io.github.lipsumhq/nudge":
     raise SystemExit(f"error: unexpected server.json name: {server.get('name')!r}")
 
+if server.get("title") != "Nudge":
+    raise SystemExit(f"error: unexpected server.json title: {server.get('title')!r}")
+
+icons = server.get("icons")
+if not isinstance(icons, list) or not icons:
+    raise SystemExit("error: server.json icons must be a non-empty array")
+for icon in icons:
+    src = icon.get("src") if isinstance(icon, dict) else None
+    if not isinstance(src, str) or not src.startswith("https://nudge.lipsum.fun/"):
+        raise SystemExit(f"error: unexpected server.json icon src: {src!r}")
+
 desc = server.get("description")
 if not isinstance(desc, str) or not desc.strip():
     raise SystemExit("error: server.json description must be a non-empty string")

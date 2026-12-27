@@ -1,6 +1,6 @@
 # Nudge Plugins
 
-Official assistant plugins, skills, and MCP connectors for **[Nudge](https://lipsum.fun/apps/nudge)** by Lipsum.
+Official assistant plugins, skills, and MCP connectors for **[Nudge](https://lipsum.fun/apps/nudge)**.
 
 Nudge shows the plans your AI assistant writes, on iPhone (iOS 26 or later, including iPhone Duo) and Android (12 or later: phones, foldables and tablets). Each plan has a drawn cover and an interactive page that works offline, remembers what you do and syncs with your account. Your assistant can also shape what shows outside the page, such as widgets.
 

@@ -9,6 +9,26 @@
     "source": "github"
   },
   "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://nudge.lipsum.fun/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"],
+      "theme": "light"
+    },
+    {
+      "src": "https://nudge.lipsum.fun/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"],
+      "theme": "light"
+    },
+    {
+      "src": "https://nudge.lipsum.fun/icon-dark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"],
+      "theme": "dark"
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

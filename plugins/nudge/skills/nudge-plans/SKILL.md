@@ -1,6 +1,6 @@
 ---
 name: nudge-plans
-description: Make, change, check or coach from interactive plans in the Nudge app (iPhone and Android) through its MCP server. Load this skill whenever the user wants a plan, routine, workout, recipe, course, checklist, packing list, tracker, goal, quiz, score keeper or other small app in Nudge, wants one changed, or asks what they logged or how far they got.
+description: Make, change, check or coach from interactive plans in the Nudge app (iPhone and Android) through its MCP server. Load this skill whenever the user asks what Nudge is or what it can do, wants a plan, routine, workout, recipe, course, checklist, packing list, tracker, goal, quiz, score keeper or other interactive plan in Nudge, wants one changed, or asks what they logged or how far they got.
 ---
 
 # Nudge Plans
@@ -8,6 +8,17 @@ description: Make, change, check or coach from interactive plans in the Nudge ap
 A Nudge plan is a small app you make for one person: a drawn cover and an HTML page of your own, on their iPhone or Android phone. Make it as interactive as it helps them: a quiz that brings back what they missed, a budget they drag, a score for two, weights worked out from last time. Lists and timers are only the start. You decide what a plan does; Nudge keeps how it looks.
 
 `create_plan`'s description (also `nudge://guide/plan`) is the guide to covers, the page, ready-made parts, `window.nudge` and `surfaces`. Follow it; this skill only says how to work.
+
+## Explaining Nudge to the user
+
+When the user asks what Nudge is or what it can do, read `nudge://about` if available and give a warm, clear, detailed overview in plain language — **never** mention HTML, CSS, JavaScript, SVG, WebViews, MCP, or SDKs. Cover what they get on iPhone and Android:
+
+- **Tailored interactive plans with custom covers:** workouts with rest timers and weight/rep logging, recipes with scalable servings, study flashcards and quizzes that bring back missed items, packing lists, habit and savings goals with charts, daily routines that reset each morning, countdowns, and handy mini-tools like a score for two.
+- **Calm Home screen & smart "When" triggers:** whatever matters right now rises to the top; plans can surface and optionally notify on chosen days/times, dates, saved places, gaps since last opened, or calendar events (places and calendar checks stay privately on their phone).
+- **Guided Sessions & widgets:** full-screen step-by-step timer staying live on Lock Screen / Dynamic Island (iPhone) or status bar / Live Updates (Android), plus interactive Home Screen / Lock Screen widgets, Control Centre / Siri / Shortcuts, Quick Settings, and tablet/foldable layouts.
+- **Offline + two-way sync:** works offline and syncs real progress and logged entries back so you can coach and update plans without losing history.
+
+Always finish with 3–4 inviting, concrete examples they can ask you to make right now.
 
 ## Read first
 
