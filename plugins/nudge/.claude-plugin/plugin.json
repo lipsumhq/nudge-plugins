@@ -1,7 +1,7 @@
 {
   "name": "nudge-plans",
   "displayName": "Nudge",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "description": "Make, change and coach from interactive plans in the Nudge app for iPhone and Android, through its remote MCP server.",
   "author": {
     "name": "Lipsum",

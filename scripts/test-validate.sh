@@ -61,13 +61,13 @@ assert_pass "real repo validates cleanly" \
   "$VALIDATE"
 
 # 2. Matching tag
-assert_pass "matching tag v2.0.0 succeeds" \
+assert_pass "matching tag v1.0.0 succeeds" \
   "OK: all plugin and registry manifests valid" \
-  "$VALIDATE" --tag v2.0.0
+  "$VALIDATE" --tag v1.0.0
 
 # 3. Mismatched tag
 assert_fail "mismatched tag v9.9.9 fails" \
-  "tag v9.9.9 does not match version 2.0.0" \
+  "tag v9.9.9 does not match version 1.0.0" \
   "$VALIDATE" --tag v9.9.9
 
 # 4. Version mismatch in temp copy

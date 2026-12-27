@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nudge-plans",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "description": "Make, change and track interactive plans in the Nudge app for iPhone and Android, with two-way progress sync.",
   "author": {
     "name": "Lipsum",
