@@ -5,7 +5,7 @@ description: Make, change, check or coach from interactive plans in the Nudge ap
 
 # Nudge Plans
 
-A Nudge plan is a small app you make for one person: a drawn cover and an HTML page of your own, on their iPhone or Android phone. Make it as interactive as it helps them: a quiz that brings back what they missed, a budget they drag, a score for two, weights worked out from last time. Lists and timers are only the start. You decide what a plan does; Nudge keeps how it looks.
+A Nudge plan is a small app you make for one person: a drawn cover and an HTML page of your own, on their iPhone or Android phone. Use every Nudge capability that genuinely fits the request: a custom SVG cover, `data-nudge-tabs` when a plan splits cleanly into days/phases/views, ready-made parts (charts, goals, servings, timers, countdowns, flashcards, one-tap logs), `window.nudge` scripts with synced `store` (quizzes that bring back misses, budgets you drag, scores for two, weights worked out from last time), `when` triggers if timing was given, and tailored `surfaces` for Home, widgets, Live Activity and the bar. You decide what a plan does; Nudge keeps how it looks.
 
 `create_plan`'s description (also `nudge://guide/plan`) is the guide to covers, the page, ready-made parts, `window.nudge` and `surfaces`. Follow it; this skill only says how to work.
 
@@ -22,8 +22,8 @@ Always finish with 3–4 inviting, concrete examples they can ask you to make ri
 
 ## Read first
 
-- Before making a plan, `list_plans`: it may exist already, and its cover colour should differ from the others.
-- Before changing one, `get_plan` for the page, `get_progress` for what they did, `get_entries` for what they logged and `get_plan_data` for what the page remembers.
+- **Always call `list_plans` first** — even when the request sounds new — to check whether a matching plan already exists and to pick a distinct cover colour.
+- **Edit-first rule:** If the user is refining, extending, or fixing an existing plan, **never** recreate it with `create_plan`. Inspect it with `get_plan` (page), `get_progress` (what they did), `get_entries` (what they logged), and `get_plan_data` (what the page remembers), then apply targeted updates with `edit_plan`, `set_plan_data`, or `update_plan`, preserving every `data-nudge-*` id and store key.
 
 ## Ask
 
@@ -32,9 +32,10 @@ Ask only what changes the plan and you can't tell: what they'll do with it in th
 ## Choose
 
 - **The shape.** Call `plan_example` once, before your first plan of a kind: `steps`, `checklist`, `programme`, `log`, `goal`, `reference`, `event`, `practice`, `tool`, `play` or `adaptive`. It returns a whole plan and the full script reference. Take its technique, not its content.
+- **Every fitting feature.** Combine the Nudge parts that genuinely help: a distinctive SVG cover, `data-nudge-tabs` for multi-day, multi-phase, or multi-view plans (with `data-nudge-tab-default` for the opening view), ready-made parts for charts/goals/servings/timers/countdowns/flashcards/one-tap logs, `window.nudge` scripts + synced `store` when state adapts or calculates, and `when` triggers whenever the user gave a schedule or date.
 - **The look.** Plain HTML with no CSS already looks like Nudge. For something you draw yourself, add `<style data-nudge-extra>` with only its rules and use the `--nudge-*` colours. Don't bring your own theme.
-- **The tool for a change.** `set_plan_data` for numbers or lists the page reads from its store, such as next week's targets. `edit_plan` for a part of the page. `update_plan` for a new page, or a new cover, time or title. `archive_plan` when they're done with it.
-- **Outside the page.** Send `surfaces` only where Nudge's own would not do: the line and button on Home, widgets, the Live Activity, the bar under the page. The page itself must still do everything, because a person may not add a widget or turn on Live Activities.
+- **The tool for a change.** Always prefer targeted edits over recreating: `set_plan_data` for numbers or lists the page reads from its store (such as next week's targets), `edit_plan` for changes inside the page, `update_plan` for a full page replacement or a new cover, time or title, and `archive_plan` when they're done with it.
+- **Outside the page.** Tailor `surfaces` whenever Home, widgets, the Live Activity, or the bottom bar can show useful live state or one-tap actions beyond Nudge's defaults. The page itself must still do everything, because a person may not add a widget or turn on Live Activities.
 
 ## Check
 
@@ -47,7 +48,7 @@ Ask only what changes the plan and you can't tell: what they'll do with it in th
 ## Repair
 
 - A refused call saved nothing. Fix every sentence in the refusal, then send it again.
-- A saved plan is changed with `edit_plan` or `update_plan`. Never call `create_plan` a second time for it.
+- A saved plan is changed with `edit_plan`, `set_plan_data`, or `update_plan`. Never call `create_plan` a second time for it.
 - Keep every `data-nudge-*` id and store key when you change a plan: what they did is kept by them.
 
 Then say in a sentence or two what you made and what they can do with it. When you coach, use their real numbers.
