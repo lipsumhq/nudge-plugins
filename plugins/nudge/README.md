@@ -37,7 +37,7 @@ Plans arrive in the Nudge app. There you can use them offline, tick things off, 
 
 When you use this plugin, Claude exchanges plan data with your Nudge account at `https://nudge.lipsum.fun` over HTTPS: plan pages, titles, summaries, categories, covers, schedules, layouts for Home, widgets and Live Activities, completion ticks, logged entries, and what a plan's page remembers.
 
-A plan's page runs in a sandbox on your phone. It can't make requests or submit forms.
+A plan's page runs in a sandbox on your phone. It can't make requests or submit forms. It can load images, styles, fonts and media over https, and script libraries from cdnjs, jsDelivr or unpkg.
 
 - App Store: https://apps.apple.com/app/id6762180649
 - Google Play: https://play.google.com/store/apps/details?id=com.jaeyoungcho.nudge
