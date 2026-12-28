@@ -2,7 +2,7 @@
   "name": "nudge-plugins",
   "description": "Official assistant plugins and skills for Nudge.",
   "owner": {
-    "name": "Nudge"
+    "name": "Lipsum"
   },
   "plugins": [
     {

@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Make, change and track interactive plans in the Nudge app for iPhone and Android, with two-way progress sync.",
   "author": {
-    "name": "Nudge",
+    "name": "Lipsum",
     "url": "https://lipsum.fun/apps/nudge"
   },
   "homepage": "https://lipsum.fun/apps/nudge",
@@ -26,7 +26,7 @@
         "displayName": "Nudge",
         "shortDescription": "Plans for iPhone and Android",
         "longDescription": "Nudge shows the plans you make in conversation on your phone: iPhone and Android. Each plan has a drawn cover and an interactive page of its own, whether that is a workout with sets to log, a packing list, a course, a savings goal, a quiz or a score for two. Your assistant can also shape what shows outside the page, such as the line on Home and the widgets.\n\nWhat you tick, log and change syncs with your connected Nudge account, so you can ask your assistant to look at your real progress and adjust the plan without losing it. Plans work offline once they are on your phone and follow light and dark appearance.\n\nIntended for individuals who want plans they can use on their phone and update through conversation.\n\nScope and limitations: This plugin accesses only the plans, progress, logged entries and saved page data in the connected Nudge account. Plan pages are viewed and used in the Nudge app. The plugin cannot delete plans or an account (it can archive a plan), and cannot access plans belonging to other users.",
-        "developerName": "Nudge",
+        "developerName": "Lipsum",
         "category": "Productivity",
         "capabilities": [
           "Create interactive plans with covers",
