@@ -7,6 +7,8 @@ VALIDATE="$ROOT/scripts/validate-all.sh"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
+CURRENT_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$ROOT/server.json")"
+
 fail() {
   echo "FAIL: $*" >&2
   exit 1
@@ -61,13 +63,13 @@ assert_pass "real repo validates cleanly" \
   "$VALIDATE"
 
 # 2. Matching tag
-assert_pass "matching tag v1.0.0 succeeds" \
+assert_pass "matching tag v${CURRENT_VERSION} succeeds" \
   "OK: all plugin and registry manifests valid" \
-  "$VALIDATE" --tag v1.0.0
+  "$VALIDATE" --tag "v${CURRENT_VERSION}"
 
 # 3. Mismatched tag
 assert_fail "mismatched tag v9.9.9 fails" \
-  "tag v9.9.9 does not match version 1.0.0" \
+  "tag v9.9.9 does not match version ${CURRENT_VERSION}" \
   "$VALIDATE" --tag v9.9.9
 
 # 4. Version mismatch in temp copy
@@ -101,5 +103,13 @@ PY
 assert_fail "server.json description over 100 chars fails" \
   "description too long" \
   "$VALIDATE" --root "$COPY_DESC"
+
+# 6. Skill drift in temp copy
+COPY_SKILL="$TMP_DIR/skill-drift"
+copy_repo "$COPY_SKILL"
+printf '\ndrift\n' >> "$COPY_SKILL/skills/nudge-plans/SKILL.md"
+assert_fail "root SKILL.md drift fails" \
+  "differs from plugins/nudge/skills/nudge-plans/SKILL.md" \
+  "$VALIDATE" --root "$COPY_SKILL"
 
 echo "ALL TESTS PASSED"

@@ -1,0 +1,20 @@
+{
+  "name": "nudge-plugins",
+  "interface": {
+    "displayName": "Nudge"
+  },
+  "plugins": [
+    {
+      "name": "nudge-plans",
+      "source": {
+        "source": "local",
+        "path": "./openai/nudge-plans"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

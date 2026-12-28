@@ -30,6 +30,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 python3 - "$ROOT" "$TAG" <<'PY'
+import filecmp
 import json
 import os
 import sys
@@ -43,7 +44,10 @@ def load_json(rel_path: str) -> dict:
 
 server = load_json("server.json")
 claude = load_json("plugins/nudge/.claude-plugin/plugin.json")
-openai = load_json("openai/nudge-plans/plugin.json")
+agy = load_json("plugins/nudge/.antigravity-plugin/plugin.json")
+cursor = load_json("plugins/nudge/.cursor-plugin/plugin.json")
+codex = load_json("openai/nudge-plans/.codex-plugin/plugin.json")
+gemini = load_json("gemini-extension.json")
 
 expected_schema = "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
 if server.get("$schema") != expected_schema:
@@ -73,25 +77,68 @@ expected_remotes = [{"type": "streamable-http", "url": "https://nudge.lipsum.fun
 if server.get("remotes") != expected_remotes:
     raise SystemExit(f"error: unexpected server.json remotes: {server.get('remotes')!r}")
 
-sv = server.get("version")
-cv = claude.get("version")
-ov = openai.get("version")
+versions = {
+    "server.json": server.get("version"),
+    "claude": claude.get("version"),
+    "antigravity": agy.get("version"),
+    "cursor": cursor.get("version"),
+    "codex": codex.get("version"),
+    "gemini": gemini.get("version"),
+}
+sv = versions["server.json"]
 if not isinstance(sv, str) or not sv:
     raise SystemExit("error: server.json version must be a non-empty string")
-if not (sv == cv == ov):
-    raise SystemExit(
-        f"error: version mismatch (server.json={sv!r}, claude={cv!r}, openai={ov!r})"
-    )
+if len(set(versions.values())) != 1:
+    details = ", ".join(f"{k}={v!r}" for k, v in versions.items())
+    raise SystemExit(f"error: version mismatch ({details})")
 
 if tag:
     if not tag.startswith("v") or tag[1:] != sv:
         raise SystemExit(f"error: tag {tag} does not match version {sv}")
+
+# Verify MCP URL consistency across all agent configs
+claude_mcp = load_json("plugins/nudge/.mcp.json")
+agy_mcp = load_json("plugins/nudge/mcp_config.json")
+codex_mcp = load_json("openai/nudge-plans/.mcp.json")
+expected_url = "https://nudge.lipsum.fun/mcp"
+assert claude_mcp["mcpServers"]["nudge"]["url"] == expected_url
+assert agy_mcp["mcpServers"]["nudge"]["url"] == expected_url
+assert codex_mcp["mcpServers"]["nudge"]["url"] == expected_url
+assert gemini["mcpServers"]["nudge"]["httpUrl"] == expected_url
+
+# Verify marketplaces point to existing plugin directories
+claude_mkt = load_json(".claude-plugin/marketplace.json")
+cursor_mkt = load_json(".cursor-plugin/marketplace.json")
+codex_mkt = load_json(".agents/plugins/marketplace.json")
+for label, mkt, key in (
+    ("claude marketplace", claude_mkt, lambda p: p["source"]),
+    ("cursor marketplace", cursor_mkt, lambda p: p["source"]),
+    ("codex marketplace", codex_mkt, lambda p: p["source"]["path"]),
+):
+    plugins = mkt.get("plugins") or []
+    assert plugins, f"error: {label} has no plugins"
+    for entry in plugins:
+        rel = key(entry).removeprefix("./")
+        full = os.path.join(root, rel)
+        if not os.path.isdir(full):
+            raise SystemExit(f"error: {label} path does not exist: {rel}")
+
+# Verify SKILL.md byte-for-byte parity across root, Claude/Antigravity/Cursor, and OpenAI/Codex
+canonical_skill = os.path.join(root, "plugins/nudge/skills/nudge-plans/SKILL.md")
+for rel in ("skills/nudge-plans/SKILL.md", "openai/nudge-plans/skills/nudge-plans/SKILL.md"):
+    target = os.path.join(root, rel)
+    if not os.path.isfile(target) or not filecmp.cmp(canonical_skill, target, shallow=False):
+        raise SystemExit(f"error: {rel} differs from plugins/nudge/skills/nudge-plans/SKILL.md")
 PY
 
 "$ROOT/scripts/build-openai-zip.sh"
 
 if command -v claude >/dev/null 2>&1; then
   (cd "$ROOT" && claude plugin validate ./plugins/nudge && claude plugin validate .)
+fi
+
+if command -v agy >/dev/null 2>&1; then
+  (cd "$ROOT" && agy plugin validate ./plugins/nudge)
 fi
 
 echo "OK: all plugin and registry manifests valid"

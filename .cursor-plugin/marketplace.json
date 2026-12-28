@@ -1,0 +1,16 @@
+{
+  "name": "nudge-plugins",
+  "owner": {
+    "name": "Lipsum"
+  },
+  "metadata": {
+    "description": "Official assistant plugins and skills for Nudge."
+  },
+  "plugins": [
+    {
+      "name": "nudge-plans",
+      "source": "./plugins/nudge",
+      "description": "Make, change and coach from interactive plans in the Nudge app for iPhone and Android, through its remote MCP server."
+    }
+  ]
+}
