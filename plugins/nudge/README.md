@@ -1,13 +1,6 @@
-<div align="center">
-  <img src="./assets/icon.png" alt="Nudge app icon" width="84" height="84" />
-  <h1>Nudge</h1>
-  <p>Turn conversations with your AI assistant into calm, interactive plans on iPhone and Android.</p>
-  <p>
-    <a href="https://apps.apple.com/app/id6762180649"><img src="https://img.shields.io/badge/App%20Store-Download%20for%20iPhone-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download Nudge on the App Store" /></a>
-    &nbsp;
-    <a href="https://play.google.com/store/apps/details?id=com.jaeyoungcho.nudge"><img src="https://img.shields.io/badge/Google%20Play-Download%20for%20Android-1a73e8?style=for-the-badge&logo=googleplay&logoColor=white" alt="Get Nudge on Google Play" /></a>
-  </p>
-</div>
+# Nudge
+
+Turn conversations with your AI assistant into calm, interactive plans on [iPhone (App Store)](https://apps.apple.com/app/id6762180649) and [Android (Google Play)](https://play.google.com/store/apps/details?id=com.jaeyoungcho.nudge).
 
 Nudge shows the plans your AI assistant writes, on iPhone and Android: a drawn cover on Home and an interactive page behind it. A plan can be a workout, a recipe, a course, a packing list, a savings goal, a quiz, or a score for two.
 

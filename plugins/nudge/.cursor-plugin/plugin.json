@@ -9,7 +9,6 @@
   "homepage": "https://lipsum.fun/apps/nudge",
   "repository": "https://github.com/lipsumhq/nudge-plugins",
   "license": "MIT",
-  "logo": "assets/icon.png",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"
 }
