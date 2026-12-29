@@ -132,7 +132,7 @@ Your script and the marks share one state. Calls return promises, except `state`
 - `notify.schedule({ id, title, body, at | inSeconds | daily: { hour, minute } | weekly: { weekdays: ['mon'], hour, minute } })`, `at` with a zone. Only from a button they tap; one sentence naming the first action.
 - `share({ text })`, `clipboard.write(text)`, `open(url)`, `live.start()`, `live.end()`, `bar.hide()`, `bar.show()`
 
-Draw from `state` when the page opens and on every change, and show their words with `textContent`. No network, `eval`, form submit, `localStorage`, `alert`, `confirm` or `prompt`. Images, sound and fonts may load over https, libraries from cdnjs, jsDelivr or unpkg; it must still make sense without them.
+Draw from `state` when the page opens and on every change, and show their words with `textContent`. No network calls, dynamic code evaluation, form submit, `localStorage`, or browser dialog popups. Images, sound, and fonts may use HTTPS URLs; optional libraries may come from cdnjs, jsDelivr, or unpkg, and the page must still make sense without them.
 
 ## Outside the page: `surfaces`
 
