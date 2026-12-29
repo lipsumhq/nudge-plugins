@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "nudge-plans",
-      "source": "./plugins/nudge",
+      "source": "./cursor/nudge-plans",
       "description": "Make, change and coach from interactive plans in the Nudge app for iPhone and Android, through its remote MCP server."
     }
   ]

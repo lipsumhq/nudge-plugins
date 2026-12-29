@@ -44,8 +44,8 @@ def load_json(rel_path: str) -> dict:
 
 server = load_json("server.json")
 claude = load_json("plugins/nudge/.claude-plugin/plugin.json")
-agy = load_json("plugins/nudge/.antigravity-plugin/plugin.json")
-cursor = load_json("plugins/nudge/.cursor-plugin/plugin.json")
+agy = load_json("antigravity/nudge-plans/.antigravity-plugin/plugin.json")
+cursor = load_json("cursor/nudge-plans/.cursor-plugin/plugin.json")
 codex = load_json("openai/nudge-plans/.codex-plugin/plugin.json")
 gemini = load_json("gemini-extension.json")
 
@@ -98,11 +98,13 @@ if tag:
 
 # Verify MCP URL consistency across all agent configs
 claude_mcp = load_json("plugins/nudge/.mcp.json")
-agy_mcp = load_json("plugins/nudge/mcp_config.json")
+agy_mcp = load_json("antigravity/nudge-plans/mcp_config.json")
+cursor_mcp = load_json("cursor/nudge-plans/.mcp.json")
 codex_mcp = load_json("openai/nudge-plans/.mcp.json")
 expected_url = "https://nudge.lipsum.fun/mcp"
 assert claude_mcp["mcpServers"]["nudge"]["url"] == expected_url
 assert agy_mcp["mcpServers"]["nudge"]["url"] == expected_url
+assert cursor_mcp["mcpServers"]["nudge"]["url"] == expected_url
 assert codex_mcp["mcpServers"]["nudge"]["url"] == expected_url
 assert gemini["mcpServers"]["nudge"]["httpUrl"] == expected_url
 
@@ -123,10 +125,10 @@ for label, mkt, key in (
         if not os.path.isdir(full):
             raise SystemExit(f"error: {label} path does not exist: {rel}")
 
-# Verify skill files byte-for-byte parity across root, Claude/Antigravity/Cursor, and OpenAI/Codex
+# Verify skill files byte-for-byte parity across root, Claude, Antigravity, Cursor, and OpenAI/Codex
 for skill_rel in ("skills/nudge-plans/SKILL.md", "skills/nudge-plans/references/plan-guide.md"):
     canonical = os.path.join(root, "plugins/nudge", skill_rel)
-    for prefix in ("", "openai/nudge-plans"):
+    for prefix in ("", "antigravity/nudge-plans", "cursor/nudge-plans", "openai/nudge-plans"):
         rel = os.path.join(prefix, skill_rel) if prefix else skill_rel
         target = os.path.join(root, rel)
         if not os.path.isfile(target) or not filecmp.cmp(canonical, target, shallow=False):
@@ -140,7 +142,7 @@ if command -v claude >/dev/null 2>&1; then
 fi
 
 if command -v agy >/dev/null 2>&1; then
-  (cd "$ROOT" && agy plugin validate ./plugins/nudge)
+  (cd "$ROOT" && agy plugin validate --strict ./antigravity/nudge-plans)
 fi
 
 echo "OK: all plugin and registry manifests valid"

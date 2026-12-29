@@ -78,7 +78,7 @@ Install the plugin (MCP server + `nudge-plans` skill):
 
 ```bash
 git clone https://github.com/lipsumhq/nudge-plugins.git /tmp/nudge-plugins
-agy plugin install /tmp/nudge-plugins/plugins/nudge
+agy plugin install /tmp/nudge-plugins/antigravity/nudge-plans
 ```
 
 Or add the MCP server directly:
@@ -136,7 +136,9 @@ Works in **Claude**, **ChatGPT**, **Gemini**, **Grok**, and any assistant suppor
 
 | Path | Description |
 | --- | --- |
-| `plugins/nudge/` | Unified plugin for Claude Code (`.claude-plugin/`), Antigravity (`.antigravity-plugin/` + `mcp_config.json`), and Cursor (`.cursor-plugin/`) |
+| `plugins/nudge/` | Claude Code & Claude Directory plugin (`.claude-plugin/` + `.mcp.json` + `skills/`) |
+| `antigravity/nudge-plans/` | Antigravity plugin (`.antigravity-plugin/` + `mcp_config.json` + `skills/`) |
+| `cursor/nudge-plans/` | Cursor plugin (`.cursor-plugin/` + `.mcp.json` + `assets/` + `skills/`) |
 | `openai/nudge-plans/` | OpenAI ChatGPT Directory & Codex CLI/App plugin (`.codex-plugin/plugin.json` + `.mcp.json` + `skills/` + `assets/`) |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace catalog |
 | `.agents/plugins/marketplace.json` | OpenAI Codex marketplace catalog |
