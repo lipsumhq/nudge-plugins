@@ -1,6 +1,6 @@
 {
   "name": "nudge-plans",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Make, change and track interactive plans in the Nudge app for iPhone and Android, with two-way progress sync.",
   "author": {
     "name": "Lipsum",
@@ -105,7 +105,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Adds interactive MCP App widgets for plan cards, plan lists, progress views, and logged entries, plus universal deep links to open plans directly on iPhone and Android."
+        "release_notes": "Moves the full Nudge plan authoring guide into the nudge-plans skill (skills/nudge-plans/references/plan-guide.md) for leaner MCP tool metadata, adds post-plan capability suggestions (reminders, widgets, Live Activities), and includes interactive MCP App widgets and universal deep links."
       }
     }
   }

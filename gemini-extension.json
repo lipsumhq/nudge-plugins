@@ -1,6 +1,6 @@
 {
   "name": "nudge-plans",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Make, change and track interactive plans in the Nudge app for iPhone and Android, with two-way progress sync.",
   "mcpServers": {
     "nudge": {

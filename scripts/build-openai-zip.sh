@@ -5,10 +5,12 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PKG="$ROOT/openai/nudge-plans"
 OUT="$ROOT/dist/nudge-chatgpt-plugin.zip"
 
-if ! cmp -s "$ROOT/plugins/nudge/skills/nudge-plans/SKILL.md" "$PKG/skills/nudge-plans/SKILL.md"; then
-  echo "error: openai/nudge-plans/skills/nudge-plans/SKILL.md differs from plugins/nudge/skills/nudge-plans/SKILL.md" >&2
-  exit 1
-fi
+for rel in "skills/nudge-plans/SKILL.md" "skills/nudge-plans/references/plan-guide.md"; do
+  if ! cmp -s "$ROOT/plugins/nudge/$rel" "$PKG/$rel"; then
+    echo "error: openai/nudge-plans/$rel differs from plugins/nudge/$rel" >&2
+    exit 1
+  fi
+done
 
 mkdir -p "$ROOT/dist"
 rm -f "$OUT"
@@ -34,6 +36,7 @@ with zipfile.ZipFile(zip_path) as zf:
     assert ".codex-plugin/plugin.json" in name_set, "missing .codex-plugin/plugin.json in ZIP"
     assert ".mcp.json" in name_set, "missing .mcp.json in ZIP"
     assert "skills/nudge-plans/SKILL.md" in name_set, "missing skills/nudge-plans/SKILL.md in ZIP"
+    assert "skills/nudge-plans/references/plan-guide.md" in name_set, "missing skills/nudge-plans/references/plan-guide.md in ZIP"
 
     plugin = json.loads(zf.read(".codex-plugin/plugin.json").decode("utf-8"))
     mcp = json.loads(zf.read(".mcp.json").decode("utf-8"))

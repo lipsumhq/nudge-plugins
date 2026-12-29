@@ -123,12 +123,14 @@ for label, mkt, key in (
         if not os.path.isdir(full):
             raise SystemExit(f"error: {label} path does not exist: {rel}")
 
-# Verify SKILL.md byte-for-byte parity across root, Claude/Antigravity/Cursor, and OpenAI/Codex
-canonical_skill = os.path.join(root, "plugins/nudge/skills/nudge-plans/SKILL.md")
-for rel in ("skills/nudge-plans/SKILL.md", "openai/nudge-plans/skills/nudge-plans/SKILL.md"):
-    target = os.path.join(root, rel)
-    if not os.path.isfile(target) or not filecmp.cmp(canonical_skill, target, shallow=False):
-        raise SystemExit(f"error: {rel} differs from plugins/nudge/skills/nudge-plans/SKILL.md")
+# Verify skill files byte-for-byte parity across root, Claude/Antigravity/Cursor, and OpenAI/Codex
+for skill_rel in ("skills/nudge-plans/SKILL.md", "skills/nudge-plans/references/plan-guide.md"):
+    canonical = os.path.join(root, "plugins/nudge", skill_rel)
+    for prefix in ("", "openai/nudge-plans"):
+        rel = os.path.join(prefix, skill_rel) if prefix else skill_rel
+        target = os.path.join(root, rel)
+        if not os.path.isfile(target) or not filecmp.cmp(canonical, target, shallow=False):
+            raise SystemExit(f"error: {rel} differs from plugins/nudge/{skill_rel}")
 PY
 
 "$ROOT/scripts/build-openai-zip.sh"

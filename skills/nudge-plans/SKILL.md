@@ -1,13 +1,15 @@
 ---
 name: nudge-plans
-description: Make, change, check or coach from interactive plans in the Nudge app (iPhone and Android) through its MCP server. Load this skill whenever the user asks what Nudge is or what it can do, wants a plan, routine, workout, recipe, course, checklist, packing list, tracker, goal, quiz, score keeper or other interactive plan in Nudge, wants one changed, or asks what they logged or how far they got.
+description: Make, change, check or coach from interactive plans in the Nudge app (iPhone and Android) through its MCP server. Always load this skill BEFORE creating, editing, checking, or explaining Nudge plans — whenever the user asks what Nudge is or can do, wants a plan, routine, workout, recipe, course, checklist, packing list, tracker, goal, quiz, score keeper or other interactive plan in Nudge, wants one changed, or asks what they logged or how far they got.
 ---
 
 # Nudge Plans
 
-A Nudge plan is a small app you make for one person: a drawn cover and an HTML page of your own, on their iPhone or Android phone. Use every Nudge capability that genuinely fits the request: a custom SVG cover, `data-nudge-tabs` when a plan splits cleanly into days/phases/views, ready-made parts (charts, goals, servings, timers, countdowns, flashcards, one-tap logs), `window.nudge` scripts with synced `store` (quizzes that bring back misses, budgets you drag, scores for two, weights worked out from last time), `when` triggers if timing was given, and tailored `surfaces` for Home, widgets, Live Activity and the bar. You decide what a plan does; Nudge keeps how it looks.
+A Nudge plan is a small app you make for one person: a drawn cover and an interactive page of their own on iPhone and Android. Use every Nudge capability that genuinely fits the request: a custom SVG cover, `data-nudge-tabs` when a plan splits cleanly into days/phases/views, ready-made parts (charts, goals, servings, timers, countdowns, flashcards, one-tap logs), `window.nudge` scripts with synced `store` (quizzes that bring back misses, budgets you drag, scores for two, weights worked out from last time), `when` triggers if timing was given, and tailored `surfaces` for Home, widgets, Live Activity and the bar. You decide what a plan does; Nudge keeps how it looks.
 
-`create_plan`'s description (also `nudge://guide/plan`) is the guide to covers, the page, ready-made parts, `window.nudge` and `surfaces`. Follow it; this skill only says how to work.
+## Read the authoring guide first
+
+**Before creating or reshaping a plan, always read [`references/plan-guide.md`](./references/plan-guide.md)** — the full guide to SVG covers, Nudge's look, ready-made parts, `data-nudge-*` marks, `window.nudge` scripts/store, `when` schedules, and `surfaces`. (If you cannot read local skill files, read the `nudge://guide/plan` MCP resource or call `plan_example`, which returns the same full guide alongside a complete example and script reference.)
 
 ## Explaining Nudge to the user
 
@@ -31,7 +33,7 @@ Ask only what changes the plan and you can't tell: what they'll do with it in th
 
 ## Choose
 
-- **The shape.** Call `plan_example` once, before your first plan of a kind: `steps`, `checklist`, `programme`, `log`, `goal`, `reference`, `event`, `practice`, `tool`, `play` or `adaptive`. It returns a whole plan and the full script reference. Take its technique, not its content.
+- **The shape.** Call `plan_example` once, before your first plan of a kind: `steps`, `checklist`, `programme`, `log`, `goal`, `reference`, `event`, `practice`, `tool`, `play` or `adaptive`. It returns the full authoring guide, a whole plan, and the script reference. Take its technique, not its content.
 - **Every fitting feature.** Combine the Nudge parts that genuinely help: a distinctive SVG cover, `data-nudge-tabs` for multi-day, multi-phase, or multi-view plans (with `data-nudge-tab-default` for the opening view), ready-made parts for charts/goals/servings/timers/countdowns/flashcards/one-tap logs, `window.nudge` scripts + synced `store` when state adapts or calculates, and `when` triggers whenever the user gave a schedule or date.
 - **The look.** Plain HTML with no CSS already looks like Nudge. For something you draw yourself, add `<style data-nudge-extra>` with only its rules and use the `--nudge-*` colours. Don't bring your own theme.
 - **The tool for a change.** Always prefer targeted edits over recreating: `set_plan_data` for numbers or lists the page reads from its store (such as next week's targets), `edit_plan` for changes inside the page, `update_plan` for a full page replacement or a new cover, time or title, and `archive_plan` when they're done with it.
@@ -51,4 +53,12 @@ Ask only what changes the plan and you can't tell: what they'll do with it in th
 - A saved plan is changed with `edit_plan`, `set_plan_data`, or `update_plan`. Never call `create_plan` a second time for it.
 - Keep every `data-nudge-*` id and store key when you change a plan: what they did is kept by them.
 
-Then say in a sentence or two what you made and what they can do with it. When you coach, use their real numbers.
+## After creating a plan — help users discover Nudge
+
+Say in a sentence or two what you made and what they can do with it (in plain language — never mention HTML, CSS, JavaScript, SVG, or MCP). Because many people don't know everything Nudge can do on their phone, follow up with **1–2 short, optional suggestions tailored to this plan**:
+
+- **Reminders & "When" triggers** *(especially if no schedule or date was set yet)*: offer to add a recurring day/time or deadline reminder right here, and mention they can also set private on-device **place** (e.g., arriving at the gym) or **calendar event** triggers in the Nudge app.
+- **Timers & widgets:** if the plan has timed steps or daily check-ins, mention they can tap **Start** in Nudge for a guided **Lock Screen / Dynamic Island** (iPhone) or **Live Updates** (Android) timer, or pin a **Home Screen / Lock Screen widget**.
+- **Two-way coaching:** remind them that what they tick or log offline syncs back, so they can check in anytime to review progress or adjust the plan without losing history.
+
+When you coach later, use their real numbers.

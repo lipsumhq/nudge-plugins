@@ -8,24 +8,30 @@
     "url": "https://github.com/lipsumhq/nudge-plugins",
     "source": "github"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "icons": [
     {
       "src": "https://nudge.lipsum.fun/apple-touch-icon.png",
       "mimeType": "image/png",
-      "sizes": ["180x180"],
+      "sizes": [
+        "180x180"
+      ],
       "theme": "light"
     },
     {
       "src": "https://nudge.lipsum.fun/favicon.svg",
       "mimeType": "image/svg+xml",
-      "sizes": ["any"],
+      "sizes": [
+        "any"
+      ],
       "theme": "light"
     },
     {
       "src": "https://nudge.lipsum.fun/icon-dark.svg",
       "mimeType": "image/svg+xml",
-      "sizes": ["any"],
+      "sizes": [
+        "any"
+      ],
       "theme": "dark"
     }
   ],
