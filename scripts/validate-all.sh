@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 TAG=""
 
 while [[ $# -gt 0 ]]; do
@@ -135,10 +136,16 @@ for skill_rel in ("skills/nudge-plans/SKILL.md", "skills/nudge-plans/references/
             raise SystemExit(f"error: {rel} differs from plugins/nudge/{skill_rel}")
 PY
 
+python3 "$SCRIPT_DIR/check-claude-policy.py" "$ROOT"
+
 "$ROOT/scripts/build-openai-zip.sh"
 
 if command -v claude >/dev/null 2>&1; then
-  (cd "$ROOT" && claude plugin validate ./plugins/nudge && claude plugin validate .)
+  if claude plugin validate --help 2>&1 | grep -q -- '--profile'; then
+    (cd "$ROOT" && claude plugin validate --profile directory --strict ./plugins/nudge && claude plugin validate --strict .)
+  else
+    (cd "$ROOT" && claude plugin validate ./plugins/nudge && claude plugin validate .)
+  fi
 fi
 
 if command -v agy >/dev/null 2>&1; then

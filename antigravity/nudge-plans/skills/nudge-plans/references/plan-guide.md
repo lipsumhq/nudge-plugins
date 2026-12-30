@@ -4,7 +4,7 @@ A plan is a small app you make for one person. It opens full screen on their pho
 they do, and can show itself on their Home Screen and Lock Screen. **You decide what it does. Nudge
 keeps how it looks.**
 
-A plan is on one person's phones. When two people need it, offer `nudge.share` with the words to send.
+A plan is on one person's phones. When two people need it, offer the `share` method on `nudge` with the words to send.
 
 Picture them using it — kitchen, gym, airport, with a child — and build what they'd tap, see
 change, or check right then. Any HTML, CSS, SVG, canvas and script works. A plan can:
@@ -18,7 +18,7 @@ change, or check right then. Any HTML, CSS, SVG, canvas and script works. A plan
 
 Keep a simple list simple, but ask what changes each time (whose turn, last log, which day, what's
 next) and compute it. Use every Nudge feature that fits: ready-made parts, `data-nudge-tabs` for
-days/phases/views, `window.nudge` scripts + synced `store`, `when` if given a time, and `surfaces`
+days, phases, or views, global `nudge` scripts + synced `store`, `when` if given a time, and `surfaces`
 for Home, widgets, Live Activity or bar. Skip needless gadgets; most plans need no timer.
 
 ## The cover (required)
@@ -94,7 +94,7 @@ thing itself has colours (paint, flags, a map), those are fine.
 Lead with what they need first. Steps say how much and how long. Lists are grouped by where or when,
 ten to a group. A course has one tick per session, "Week 1" open and later weeks folded. A log is a
 form of up to three fields, then its chart. Facts to look up go in `<dl><dt>Wifi</dt><dd>ninepines</dd></dl>`, phone
-numbers in `<a href="tel:…">`. `repeat` is `fresh` if it starts over every day, else `kept`.
+numbers in clickable `tel` anchor links. `repeat` is `fresh` if it starts over every day, else `kept`.
 
 ## Ready-made parts
 
@@ -120,19 +120,19 @@ Ids are letters, digits, `-` and `_`, and stay the same when you edit: progress 
 - `data-nudge-section="id"` groups; its first heading names it. `<progress data-nudge-progress="all">` shows how much is ticked.
 - Log: `data-nudge-track="id"` round named fields (`snake_case`): `<select>` with 2 to 12 options, `<textarea>`, or `<input>` of type text, number, checkbox, range, date, time, email, tel, url or search; with `data-nudge-unit`, `data-nudge-target`, `min`, `max`, `step`. `<button data-nudge-log="id">` saves, `<div data-nudge-entries="id">Nothing yet.</div>` lists. An entry's time is when it was saved. If they may write it down later, add a field for the time. `hidden` on the track only when nobody fills it in and your script logs.
 
-## Scripts: `window.nudge`
+## Scripts: the global `nudge` bridge
 
-Your script and the marks share one state. Calls return promises, except `state` and `on`.
+Every page gets a global `nudge` object on `window`; your script and the marks share one state. Calls return promises, except `state` and `on`.
 
 - `state`: `{ round, done, entries, lastRound, session, store }`; `on('change', fn)`; `on('press', fn)`
-- `store.get(key)`, `set`, `remove`, `add(key, n)`: whatever the page should remember, up to 64 KB a key, 256 KB and 1,000 keys in all; keep a long list under one key. It's on all their devices, and you can read and change it with `get_plan_data` and `set_plan_data`.
-- `tick(id, done)`, `log(trackId, values)`, `unlog(entryId)`, `session.start(sectionId?)` (no id runs the whole plan), `session.next()`, `session.end()`
-- `data.entries({ targetId, from, to, order, limit })` and `data.rounds({ from, to, limit })`: history
+- `store`: `get(key)`, `set(key, value)`, `remove(key)`, `add(key, n)` — whatever the page should remember, up to 64 KB a key, 256 KB and 1,000 keys in all; keep a long list under one key. It's on all their devices, and you can read and change it with `get_plan_data` and `set_plan_data`.
+- `tick(id, done)`, `log(trackId, values)`, `unlog(entryId)`, and `session`: `start(sectionId?)` (no id runs the whole plan), `next()`, `end()`
+- `data`: `entries({ targetId, from, to, order, limit })` and `rounds({ from, to, limit })` for history
 - `haptic('light' | 'success' | …)`, `sound('chime' | 'bell' | …)`, `vibrate('short')`, `speak(text, { lang })`, `keepAwake(true)`
-- `notify.schedule({ id, title, body, at | inSeconds | daily: { hour, minute } | weekly: { weekdays: ['mon'], hour, minute } })`, `at` with a zone. Only from a button they tap; one sentence naming the first action.
-- `share({ text })`, `clipboard.write(text)`, `open(url)`, `live.start()`, `live.end()`, `bar.hide()`, `bar.show()`
+- `notify`: `schedule({ id, title, body, at | inSeconds | daily: { hour, minute } | weekly: { weekdays: ['mon'], hour, minute } })`, `at` with a zone. Only from a button they tap; one sentence naming the first action.
+- `share({ text })`, `clipboard`: `write(text)`, `open(url)`, `live`: `start()`, `end()`, `bar`: `hide()`, `show()`
 
-Draw from `state` when the page opens and on every change, and show their words with `textContent`. No network calls, dynamic code evaluation, form submit, `localStorage`, or browser dialog popups. Images, sound, and fonts may use HTTPS URLs; optional libraries may come from cdnjs, jsDelivr, or unpkg, and the page must still make sense without them.
+Draw from `state` when the page opens and on every change, and show their words with `textContent`. No network calls, external scripts or assets, dynamic code evaluation, form submit, `localStorage`, or browser dialog popups.
 
 ## Outside the page: `surfaces`
 
@@ -141,18 +141,18 @@ You can shape the plan's line on Home, its widget, its Live Activity on the Lock
 `{ "home": { "line": T, "button": { "label": T, "do": A } }, "widget": { "small": […4], "wide": […6], "large": […12] }, "live": { "card": […6], "left": T, "right": T }, "bar": […4] }`
 
 - **Blocks:** `{text, size?: big|small}` `{number, label?}` `{bar|ring|dots: [value, total], label?}` `{time, count?: down|up}` `{chart: "track.field"}` `{next: 3}` `{list: "store.key", show: [T, T], max?: 5}` (a row for each entry of a stored list: `{item}`, `{item.part}`, `{place}`) `{art: true | "<svg…>"}` `{buttons: [{label, do}]}` `{row: […4]}`. Any takes `if`, one binding such as `"{store.on}"`: shown unless that is empty, `0` or `false`. `"{store.phase}=rest"` compares, and `!` in front turns either round. `"{session}"` is yes while steps run.
-- **T** is text with `{title} {done} {items} {left} {next} {step} {goal.left} {last.track.field} {sum.track.field} {count.track} {today.track.field} {store.key}`, a clock's `time` also `{last.track.at}` or `{step.ends}` (the running step's clock), whole days as `{until.2027-06-12}` or `{since.store.key}`, and `{store.key|0}` for a fallback.
+- **T** is text with `{title} {done} {items} {left} {next} {step} {goal.left} {last.track.field} {sum.track.field} {count.track} {today.track.field} {store.key}`, a clock's `time` also `{step.ends}` (the running step's clock) or dot-joining `last`, `track`, and `at` for the latest entry time, whole days as `{until.2027-06-12}` or `{since.2027-06-12}` (or dot-joining `until` / `since` with a `store` key), and `{store.key|0}` for a fallback.
 - **A** is one action or a list: `{tick: id|"next"}` `{log: track, values}` `{add: key, by}` `{set: key, to}` `{toggle: key}` `{stamp: key}` (the time now) `{timer: key, for: "90 s", say?}` `{session: start|next|pause|end}` `{live: start|end}` `{open: true|elementId}` `{tell: name}`, which calls `on('press')`.
-- A Live Activity shows once something starts it: a session, a `{live: "start"}` button, or `nudge.live.start()` on a tap.
+- A Live Activity shows once something starts it: a session, a `{live: "start"}` button, or calling `start()` on `nudge`'s `live` helper from a tap.
 - While steps run, your bar stays only if one of its buttons does `{session: "next"}` or `{tick: "next"}`. Else Nudge's session bar is there.
 - A Live Activity has room for about three lines and a row of buttons; put a clock beside words with `row`.
 
 So, with the page closed:
 
 - Store words still true tomorrow. Wrong: `62.5 kg today`. Right: `62.5 kg next`.
-- Keep each clock's end under its own key. For a phone put away, `notify.schedule` under that id, again on a restart; cancel it when the clock stops or its step is ticked.
+- Keep each clock's end under its own key. For a phone put away, schedule a reminder via `notify` under that id, again on a restart; cancel it when the clock stops or its step is ticked.
 - A surface's button does all the page's does.
-- End it: `{live: "end"}` on a card button, `nudge.live.end()` in the page.
+- End it: `{live: "end"}` on a card button, or `end()` on `nudge`'s `live` helper in the page.
 
 A score for two: `{"live":{"card":[{"row":[{"number":"{store.a|0}","label":"Mia"},{"number":"{store.b|0}","label":"Jo"}]},{"buttons":[{"label":"Mia +1","do":{"add":"a","by":1}},{"label":"Jo +1","do":{"add":"b","by":1}}]}],"left":"{store.a|0}","right":"{store.b|0}"}}`
 

@@ -54,7 +54,7 @@ copy_repo() {
   local dest="$1"
   rm -rf "$dest"
   mkdir -p "$dest"
-  tar -C "$ROOT" --exclude='.git' --exclude='dist' -cf - . | tar -C "$dest" -xf -
+  tar -C "$ROOT" --exclude='.git' --exclude='dist' --exclude='.Rhistory' -cf - . | tar -C "$dest" -xf -
 }
 
 # 1. Valid real repo
@@ -111,5 +111,84 @@ printf '\ndrift\n' >> "$COPY_SKILL/skills/nudge-plans/SKILL.md"
 assert_fail "root SKILL.md drift fails" \
   "differs from plugins/nudge/skills/nudge-plans/SKILL.md" \
   "$VALIDATE" --root "$COPY_SKILL"
+
+# 7. Non-Claude manifest (.cursor-plugin/plugin.json) inside plugins/nudge fails
+COPY_CURSOR="$TMP_DIR/cursor-in-claude"
+copy_repo "$COPY_CURSOR"
+mkdir -p "$COPY_CURSOR/plugins/nudge/.cursor-plugin"
+cp "$COPY_CURSOR/cursor/nudge-plans/.cursor-plugin/plugin.json" "$COPY_CURSOR/plugins/nudge/.cursor-plugin/plugin.json"
+assert_fail ".cursor-plugin inside plugins/nudge fails Claude policy check" \
+  "forbidden non-Claude directory" \
+  "$VALIDATE" --root "$COPY_CURSOR"
+
+# 8. Extra image inside plugins/nudge fails
+COPY_IMG="$TMP_DIR/extra-image"
+copy_repo "$COPY_IMG"
+cp "$COPY_IMG/plugins/nudge/.claude-plugin/icon.png" "$COPY_IMG/plugins/nudge/extra.png"
+assert_fail "extra image inside plugins/nudge fails Claude policy check" \
+  "forbidden image/font" \
+  "$VALIDATE" --root "$COPY_IMG"
+
+# 9. Shell/install/package-manager/settings/variable/hook/option triggers in README fail
+COPY_README="$TMP_DIR/bad-readme"
+copy_repo "$COPY_README"
+printf '\nRun npm install with --allowedTools, edit .mcp.json and CLAUDE.md with $TOKEN on SessionStart.\n' >> "$COPY_README/plugins/nudge/README.md"
+set +e
+README_OUT="$("$VALIDATE" --root "$COPY_README" 2>&1)"
+README_STATUS=$?
+set -e
+if [[ "$README_STATUS" -eq 0 ]]; then
+  echo "$README_OUT" >&2
+  fail "bad README should fail"
+fi
+for expected in \
+  "install or CLI command" \
+  "package manager, CDN, or shell command" \
+  "settings, credentials, or agent config file reference" \
+  "Claude hook event name" \
+  "Claude Code CLI option" \
+  "shell or template variable"; do
+  if [[ "$README_OUT" != *"$expected"* ]]; then
+    echo "$README_OUT" >&2
+    fail "bad README missing expected diagnostic: $expected"
+  fi
+done
+echo "PASS: commands, package manager, .mcp.json, CLAUDE.md, variable, hook, and CLI flag in README fail"
+
+# 10. window.* / IANA-TLD code address / URI / ${user_config.name} / entity / bad link in skill fail
+COPY_SKILL_POLICY="$TMP_DIR/bad-skill-policy"
+copy_repo "$COPY_SKILL_POLICY"
+BAD_LINE=$'\nUse window.top, bar.show(), example.com/path, {last.<track>.at}, nudge://about, ${user_config.name}, &#39;, and [bad](a b).\n'
+for target in \
+  "plugins/nudge/skills/nudge-plans/SKILL.md" \
+  "skills/nudge-plans/SKILL.md" \
+  "antigravity/nudge-plans/skills/nudge-plans/SKILL.md" \
+  "cursor/nudge-plans/skills/nudge-plans/SKILL.md" \
+  "openai/nudge-plans/skills/nudge-plans/SKILL.md"; do
+  printf '%s' "$BAD_LINE" >> "$COPY_SKILL_POLICY/$target"
+done
+set +e
+SKILL_OUT="$("$VALIDATE" --root "$COPY_SKILL_POLICY" 2>&1)"
+SKILL_STATUS=$?
+set -e
+if [[ "$SKILL_STATUS" -eq 0 ]]; then
+  echo "$SKILL_OUT" >&2
+  fail "bad skill policy should fail"
+fi
+for expected in \
+  "window.* address-like code expression" \
+  "domain-like dotted identifier ('show' is an IANA TLD)" \
+  "domain-like dotted identifier ('com' is an IANA TLD)" \
+  "domain-like placeholder identifier ('at' is an IANA TLD)" \
+  "URI scheme or web address outside README/manifest link fields" \
+  "shell or template variable" \
+  "HTML character entity" \
+  "non-plain markdown link target"; do
+  if [[ "$SKILL_OUT" != *"$expected"* ]]; then
+    echo "$SKILL_OUT" >&2
+    fail "bad skill policy missing expected diagnostic: $expected"
+  fi
+done
+echo "PASS: address-like code, domain path, URI, template option, HTML entity, and bad link in skill fail"
 
 echo "ALL TESTS PASSED"
